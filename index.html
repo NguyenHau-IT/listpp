@@ -4,143 +4,429 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>List Point Panel</title>
+    <meta name="theme-color" content="#090d18">
+    <title>Karate Point Panel</title>
     <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #090d18;
+            color: #f5f7fb;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-image: url();
-            font-family: Arial, sans-serif;
-            height: 100%;
-            width: 100%;
+            position: relative;
+            isolation: isolate;
+            min-width: 320px;
+            min-height: 100vh;
             margin: 0;
+            background:
+                radial-gradient(ellipse at 18% 0%, rgba(37, 99, 235, 0.18), transparent 38rem),
+                radial-gradient(ellipse at 88% 18%, rgba(220, 38, 38, 0.14), transparent 34rem),
+                #090d18;
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 10px;
+        body::before {
+            position: fixed;
+            z-index: 0;
+            inset: 0;
+            background: radial-gradient(42rem circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(96, 165, 250, 0.1), transparent 72%);
+            content: "";
+            pointer-events: none;
         }
 
-        .name {
-            font-size: 100px;
-            color: #333;
-        }
-
-        .container {
-            width: 100%;
+        .home {
+            position: relative;
+            z-index: 1;
             display: flex;
-            flex-wrap: wrap;
-            /* Cho phép các nút xuống hàng */
+            width: min(1120px, 100%);
+            min-height: 100vh;
+            flex-direction: column;
             justify-content: center;
-            gap: 20px;
-            /* Khoảng cách giữa các nút */
-            padding: 20px;
-            text-align: center;
+            margin: 0 auto;
+            padding: clamp(1rem, 3vh, 2rem) 1.5rem 0.75rem;
         }
 
-        .button {
-            display: flex;
+        .hero {
+            margin: 0 0 clamp(1rem, 3vh, 1.75rem);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.7rem;
+            color: #b7c1d5;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            width: 1.35rem;
+            height: 1.35rem;
             align-items: center;
             justify-content: center;
-            width: 45%;
-            /* Đặt mỗi nút chiếm khoảng 45% chiều rộng để có 2 nút mỗi hàng */
-            padding: 20px;
-            font-size: 30px;
-            color: #fff;
-            background-color: #007BFF;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s;
+            gap: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 0.4rem;
         }
 
-        .button:hover {
-            background-color: #0056b3;
+        .brand-mark::before,
+        .brand-mark::after {
+            width: 4px;
+            height: 9px;
+            border-radius: 2px;
+            content: "";
         }
 
-        .logout-btn {
-            width: 60%;
-            padding: 15px;
-            font-size: 24px;
-            color: #fff;
-            background-color: #dc3545;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s;
+        .brand-mark::before {
+            background: #ef4444;
         }
 
-        .logout-btn:hover {
-            background-color: #c82333;
+        .brand-mark::after {
+            background: #3b82f6;
+        }
+
+        h1 {
+            max-width: none;
+            margin: 0;
+            font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -0.065em;
+            line-height: 0.98;
+        }
+
+        h1 span {
+            color: #aab5c9;
+        }
+
+        .intro {
+            max-width: 540px;
+            margin: 0.65rem 0 0;
+            color: #9aa6ba;
+            font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+            line-height: 1.45;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            color: #dce3ef;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .mode-count {
+            color: #7d899d;
+            font-size: 0.8rem;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .mode-card {
+            --accent: #60a5fa;
+            position: relative;
+            display: flex;
+            min-height: clamp(140px, 22vh, 170px);
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            padding: clamp(1rem, 2vw, 1.4rem);
+            border: 1px solid rgba(170, 185, 210, 0.16);
+            border-radius: 1.1rem;
+            background: linear-gradient(135deg, rgba(28, 38, 57, 0.92), rgba(15, 21, 34, 0.94));
+            color: inherit;
+            text-decoration: none;
+            transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+        }
+
+        .mode-card::after {
+            position: absolute;
+            right: -3rem;
+            bottom: -5rem;
+            width: 11rem;
+            height: 11rem;
+            border-radius: 50%;
+            background: var(--accent);
+            content: "";
+            opacity: 0.08;
+            pointer-events: none;
+            transition: opacity 180ms ease, transform 180ms ease;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-3px);
+            border-color: color-mix(in srgb, var(--accent), transparent 42%);
+        }
+
+        .mode-card:hover::after {
+            transform: scale(1.15);
+            opacity: 0.14;
+        }
+
+        .mode-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .mode-card.kata {
+            --accent: #60a5fa;
+        }
+
+        .mode-card.kata-team {
+            --accent: #a78bfa;
+        }
+
+        .mode-card.kumite-one {
+            --accent: #fb7185;
+        }
+
+        .mode-card.kumite-two {
+            --accent: #f87171;
+        }
+
+        .card-top,
+        .card-bottom {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .mode-index {
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .mode-type {
+            padding: 0.35rem 0.6rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            color: #aab5c9;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .card-title {
+            position: relative;
+            z-index: 1;
+            margin: 0.75rem 0 0.25rem;
+            font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+        }
+
+        .card-description {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            color: #9aa6ba;
+            font-size: 0.86rem;
+            line-height: 1.4;
+        }
+
+        .card-bottom {
+            justify-content: flex-end;
+            margin-top: 0.75rem;
+            color: #dce3ef;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .arrow {
+            color: var(--accent);
+            font-size: 1.2rem;
+            line-height: 1;
+            transition: transform 180ms ease;
+        }
+
+        .mode-card:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        footer {
+            margin-top: 1.25rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid rgba(170, 185, 210, 0.12);
+            color: #667389;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .home {
+                justify-content: flex-start;
+                padding: 2.5rem 1rem 1rem;
+            }
+
+            .hero {
+                margin-bottom: 2rem;
+            }
+
+            .mode-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .mode-card {
+                min-height: 158px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            body::before {
+                display: none;
+            }
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <h1 class="name">Karate Point Panel</h1>
-    </header>
-    <div class="container">
-        <div class="button" onclick="redirectTo('KATA.html')">KATA</div>
-        <div class="button" onclick="redirectTo('KATA-TEAM.html')">KATA-TEAM</div>
-        <div class="button" onclick="redirectTo('KUMITE-1-1m.html')">KUMITE-1m</div>
-        <div class="button" onclick="redirectTo('KUMITE-1-1m30.html')">KUMITE-1m30</div>
-        <div class="button" onclick="redirectTo('KUMITE-2-1m30.html')">KUMITE-2-1m30</div>
-        <div class="button" onclick="redirectTo('KUMITE-1-2m.html')">KUMITE-2m</div>
-        <div class="button" onclick="redirectTo('KUMITE-2-2m.html')">KUMITE-2-2m</div>
-        <div class="button" onclick="redirectTo('KUMITE-1-3m.html')">KUMITE-3m</div>
-        <div class="button" onclick="redirectTo('KUMITE-2-3m.html')">KUMITE-2-3m</div><br>
-        <button type="button" class="logout-btn" onclick="logout()">Đăng Xuất</button>
-    </div>
-    <p style="color:black; text-align: center; font-size: 20px;">licenses: Nguyễn Việt Hậu</p>
+    <main class="home">
+        <header class="hero">
+            <div class="eyebrow"><span class="brand-mark" aria-hidden="true"></span> Karate scoreboard</div>
+            <h1>Karate <span>Point Panel</span></h1>
+            <p class="intro">Chọn chế độ thi đấu để mở bảng điểm và bắt đầu trận đấu.</p>
+        </header>
+
+        <section aria-labelledby="mode-heading">
+            <div class="section-heading">
+                <h2 id="mode-heading">Chọn chế độ</h2>
+                <span class="mode-count">04 chế độ</span>
+            </div>
+            <nav class="mode-grid" aria-label="Các chế độ chấm điểm">
+                <a class="mode-card kata" href="KATA.html">
+                    <div class="card-top">
+                        <span class="mode-index">01</span>
+                        <span class="mode-type">CÁ NHÂN</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Kata</h3>
+                        <p class="card-description">Bảng điểm biểu diễn quyền cá nhân.</p>
+                    </div>
+                    <div class="card-bottom"><span>Mở bảng điểm</span><span class="arrow" aria-hidden="true">→</span></div>
+                </a>
+
+                <a class="mode-card kata-team" href="KATA-TEAM.html">
+                    <div class="card-top">
+                        <span class="mode-index">02</span>
+                        <span class="mode-type">ĐỒNG ĐỘI</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Kata Team</h3>
+                        <p class="card-description">Bảng điểm biểu diễn quyền đồng đội.</p>
+                    </div>
+                    <div class="card-bottom"><span>Mở bảng điểm</span><span class="arrow" aria-hidden="true">→</span></div>
+                </a>
+
+                <a class="mode-card kumite-one" href="KUMITE-1.html">
+                    <div class="card-top">
+                        <span class="mode-index">03</span>
+                        <span class="mode-type">BẢNG NGANG</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Kumite 1</h3>
+                        <p class="card-description">Bảng điểm ngang · thời gian 1 phút.</p>
+                    </div>
+                    <div class="card-bottom"><span>Mở bảng điểm</span><span class="arrow" aria-hidden="true">→</span></div>
+                </a>
+
+                <a class="mode-card kumite-two" href="KUMITE-2.html">
+                    <div class="card-top">
+                        <span class="mode-index">04</span>
+                        <span class="mode-type">BẢNG DỌC</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Kumite</h3>
+                        <p class="card-description">Bảng điểm dọc · thời gian 1 phút 30.</p>
+                    </div>
+                    <div class="card-bottom"><span>Mở bảng điểm</span><span class="arrow" aria-hidden="true">→</span></div>
+                </a>
+            </nav>
+        </section>
+
+        <footer>licenses: Nguyễn Việt Hậu</footer>
+    </main>
     <script>
+        const pointerRoot = document.documentElement;
+        const supportsPointerGlow = window.matchMedia('(pointer: fine)').matches;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'F12') {
-                e.preventDefault();
-            }
-        });
+        if (supportsPointerGlow && !prefersReducedMotion) {
+            let targetX = window.innerWidth / 2;
+            let targetY = window.innerHeight / 2;
+            let pointerX = targetX;
+            let pointerY = targetY;
+            let animationFrame = 0;
 
-        document.addEventListener('contextmenu', function (e) {
-            e.preventDefault();
-        });
+            function animatePointerGlow() {
+                pointerX += (targetX - pointerX) * 0.12;
+                pointerY += (targetY - pointerY) * 0.12;
+                pointerRoot.style.setProperty('--pointer-x', pointerX + 'px');
+                pointerRoot.style.setProperty('--pointer-y', pointerY + 'px');
 
-        function checkLoginStatus() {
-            const loggedIn = sessionStorage.getItem('loggedIn');
-            const loginTime = sessionStorage.getItem('loginTime');
-
-            if (loggedIn && loginTime) {
-                const currentTime = new Date().getTime();
-                const timeElapsed = currentTime - loginTime; // thời gian đã trôi qua tính bằng milliseconds
-
-                const twelveHours = 12 * 60 * 60 * 1000; // 1 phút tính bằng milliseconds
-
-                if (timeElapsed > oneMinute) {
-                    // Xóa dữ liệu nếu đã quá 1 phút
-                    sessionStorage.removeItem('loggedIn');
-                    sessionStorage.removeItem('loginTime');
-                    alert('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
-                    window.location.href = 'login.html'; // Chuyển hướng về trang đăng nhập
+                if (Math.abs(targetX - pointerX) + Math.abs(targetY - pointerY) > 0.5) {
+                    animationFrame = window.requestAnimationFrame(animatePointerGlow);
                 } else {
-                    // Phiên đăng nhập vẫn còn hiệu lực
-                    console.log('Phiên đăng nhập vẫn còn hiệu lực');
+                    pointerX = targetX;
+                    pointerY = targetY;
+                    pointerRoot.style.setProperty('--pointer-x', pointerX + 'px');
+                    pointerRoot.style.setProperty('--pointer-y', pointerY + 'px');
+                    animationFrame = 0;
                 }
-            } else {
-                // Người dùng chưa đăng nhập hoặc dữ liệu bị mất
-                window.location.href = 'login.html'; // Chuyển hướng về trang đăng nhập
             }
+
+            document.addEventListener('pointermove', function (event) {
+                targetX = event.clientX;
+                targetY = event.clientY;
+                if (animationFrame === 0) {
+                    animationFrame = window.requestAnimationFrame(animatePointerGlow);
+                }
+            }, { passive: true });
         }
 
-        function redirectTo(url) {
-            window.location.href = url;
-        }
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'F12') {
+                event.preventDefault();
+            }
+        });
 
-        function logout() {
-            sessionStorage.removeItem('loggedIn');
-            sessionStorage.removeItem('loginTime'); // Xóa luôn thời gian đăng nhập khi logout
-            window.location.href = 'login.html';
-        }
-
-        // Kiểm tra trạng thái đăng nhập và thời gian hết hạn mỗi khi trang được tải
-        checkLoginStatus();
-
+        document.addEventListener('contextmenu', function (event) {
+            event.preventDefault();
+        });
     </script>
 </body>
 

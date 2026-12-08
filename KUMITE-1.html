@@ -1,0 +1,124 @@
+<!-- 
+ *  KARATE SCORE BOARD
+ * Authors:
+ * Nguyen Viet Hau  - Ben Tre
+ * Version: 4.0
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARATE SCORE BOARD:KUMITE</title>
+
+    <link rel="stylesheet" href="css/kumite-one-round.css">
+
+</head>
+
+<body class="kumite-one-board">
+    <main class="one-round-board">
+        <section class="competitors" aria-label="Vận động viên">
+            <section class="competitor-panel aka-panel" aria-label="Vận động viên Aka">
+                <div class="competitor-main">
+                    <input type="text" class="VDV1" placeholder="AKA" aria-label="Tên vận động viên Aka">
+                </div>
+                <div class="score-display">
+                    <button type="button" class="Senshu" onclick="S1(this)" aria-label="Senshu Aka">S</button>
+                    <span id="score1" class="Score1">0</span>
+                </div>
+                <div class="penalty-row">
+                    <span class="penalty-label">PENALTY</span>
+                    <button type="button" class="chui" id="C1_1" onclick="chui1(this)">C1</button>
+                    <button type="button" class="chui" id="C2_1" onclick="chui1(this)">C2</button>
+                    <button type="button" class="chui" id="C3_1" onclick="chui1(this)">C3</button>
+                    <button type="button" class="chui" id="HC_1" onclick="chui1(this)">HC</button>
+                    <button type="button" class="chui" onclick="H1(this)">H</button>
+                </div>
+            </section>
+
+            <section class="competitor-panel ao-panel" aria-label="Vận động viên Ao">
+                <div class="competitor-main">
+                    <input type="text" class="VDV2" placeholder="AO" aria-label="Tên vận động viên Ao">
+                </div>
+                <div class="score-display">
+                    <button type="button" class="Senshu" onclick="S2(this)" aria-label="Senshu Ao">S</button>
+                    <span id="score2" class="Score2">0</span>
+                </div>
+                <div class="penalty-row">
+                    <span class="penalty-label">PENALTY</span>
+                    <button type="button" class="chui" id="C1_2" onclick="chui2(this)">C1</button>
+                    <button type="button" class="chui" id="C2_2" onclick="chui2(this)">C2</button>
+                    <button type="button" class="chui" id="C3_2" onclick="chui2(this)">C3</button>
+                    <button type="button" class="chui" id="HC_2" onclick="chui2(this)">HC</button>
+                    <button type="button" class="chui" onclick="H2(this)">H</button>
+                </div>
+            </section>
+        </section>
+
+        <div class="countdown" id="countdown">01:00<span id="tenths">.0</span></div>
+
+        <section class="round-history" aria-label="Lịch sử tỉ số 5 hiệp gần nhất">
+            <div class="round-result"><span class="TSaoD" id="TSaoD_1">0</span><span class="TSakaD" id="TSakaD_1">0</span></div>
+            <div class="round-result"><span class="TSaoD" id="TSaoD_2">0</span><span class="TSakaD" id="TSakaD_2">0</span></div>
+            <div class="round-result"><span class="TSaoD" id="TSaoD_3">0</span><span class="TSakaD" id="TSakaD_3">0</span></div>
+            <div class="round-result"><span class="TSaoD" id="TSaoD_4">0</span><span class="TSakaD" id="TSakaD_4">0</span></div>
+            <div class="round-result"><span class="TSaoD" id="TSaoD_5">0</span><span class="TSakaD" id="TSakaD_5">0</span></div>
+        </section>
+
+        <section class="match-controls" aria-label="Điều khiển trận đấu">
+            <div class="control-row red-row">
+                <div class="match-actions red-actions">
+                    <button type="button" class="Time" onclick="startCountdown()">Start (F2)</button>
+                    <button type="button" class="Time" onclick="stopCountdown()">Pause (F3)</button>
+                    <button type="button" class="Time" onclick="resetCountdown()">Reset Time (F4)</button>
+                    <button type="button" class="Time" onclick="reloadPage()">Reset All (=)</button>
+                </div>
+                <div class="point-panel aka-points">
+                    <div class="counter-row">
+                        <span class="countpoint1" id="clickCount1_3">0 : IPPON</span>
+                        <span class="countpoint1" id="clickCount1_2">0 : WAZA-ARI</span>
+                        <span class="countpoint1" id="clickCount1_1">0 : YUKO</span>
+                    </div>
+                    <div class="point-buttons">
+                        <button type="button" class="aka" onclick="addScore(1, 1, 0)">+1</button>
+                        <button type="button" class="aka" onclick="addScore(1, 2, 1)">+2</button>
+                        <button type="button" class="aka" onclick="addScore(1, 3, 1)">+3</button>
+                        <button type="button" class="aka" onclick="subtractScore(1, 1, 0)">-1</button>
+                        <button type="button" class="aka" onclick="subtractScore(1, 2, 1)">-2</button>
+                        <button type="button" class="aka" onclick="subtractScore(1, 3, 1)">-3</button>
+                    </div>
+                </div>
+                <button type="button" class="winner1" onclick="win(1)">AKA</button>
+            </div>
+
+            <div class="control-row blue-row">
+                <div class="match-actions blue-actions">
+                    <button type="button" class="Time" onclick="updateSeconds()">SET TIME</button>
+                    <button type="button" class="Time" onclick="win(0)">DRAW</button>
+                </div>
+                <div class="point-panel ao-points">
+                    <div class="counter-row">
+                        <span class="countpoint2" id="clickCount2_3">0 : IPPON</span>
+                        <span class="countpoint2" id="clickCount2_2">0 : WAZA-ARI</span>
+                        <span class="countpoint2" id="clickCount2_1">0 : YUKO</span>
+                    </div>
+                    <div class="point-buttons">
+                        <button type="button" class="ao" onclick="addScore(2, 1, 0)">+1</button>
+                        <button type="button" class="ao" onclick="addScore(2, 2, 1)">+2</button>
+                        <button type="button" class="ao" onclick="addScore(2, 3, 1)">+3</button>
+                        <button type="button" class="ao" onclick="subtractScore(2, 1, 0)">-1</button>
+                        <button type="button" class="ao" onclick="subtractScore(2, 2, 1)">-2</button>
+                        <button type="button" class="ao" onclick="subtractScore(2, 3, 1)">-3</button>
+                    </div>
+                </div>
+                <button type="button" class="winner2" onclick="win(2)">AO</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/kumite.js"></script>
+</body>
+
+</html>

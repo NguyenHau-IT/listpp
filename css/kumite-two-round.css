@@ -1,0 +1,613 @@
+.chui {
+            border-radius: 50px;
+            background-color: black;
+            width: 250px;
+            height: 150px;
+            font-size: 95px;
+            color: white;
+        }
+
+        .Time {
+            border-radius: 50px;
+            cursor: pointer;
+            width: 280px;
+            height: 70px;
+            font-size: 40px;
+        }
+
+        .aka {
+            border-radius: 50px;
+            background-color: red;
+            width: 250px;
+            height: 70px;
+            font-size: 60px;
+            color: white;
+        }
+
+        .ao {
+            border-radius: 50px;
+            background-color: #4169E1;
+            width: 250px;
+            height: 70px;
+            font-size: 60px;
+            color: white;
+        }
+
+        .Senshu {
+            top: 50%;
+            right: 50%;
+            border-color: #fff;
+            border-radius: 100px;
+            width: 200px;
+            height: 200px;
+            font-size: 190px;
+            color: #000;
+            background-color: #000
+        }
+
+        .clicked1 {
+            background-color: red;
+            border-color: #000;
+            border: 10px
+        }
+
+        .clicked2 {
+            background-color: #00f;
+            border-color: #000;
+            border: 10px
+        }
+
+        .count1 {
+            text-align: center;
+            border-radius: 50px;
+            background-color: red;
+            font-size: 100px;
+            color: #fff
+        }
+
+        .count2 {
+            text-align: center;
+            border-radius: 50px;
+            background-color: #00f;
+            font-size: 100px;
+            color: #fff
+        }
+
+        .count-group {
+            padding: 0;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .count-group > .count1,
+        .count-group > .count2 {
+            display: inline-block;
+            width: 31%;
+            min-width: 0;
+            padding: 0.2rem 0.1rem;
+            overflow: hidden;
+            font-size: clamp(0.75rem, 2vh, 1.2rem);
+            line-height: 1.2;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .TSaoD {
+            text-align: center;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+            width: 90px;
+            height: 150px;
+            font-size: 145px;
+            background-color: #fff;
+            color: #00f
+        }
+
+        .TSakaD {
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+            width: 90px;
+            height: 150px;
+            font-size: 145px;
+            background-color: #fff;
+            color: red
+        }
+
+        #win1 {
+            text-align: center;
+            border-radius: 50px;
+            background-color: red;
+            font-size: 130px;
+            color: #fff
+        }
+
+        #win2 {
+            text-align: center;
+            border-radius: 50px;
+            background-color: #00f;
+            font-size: 130px;
+            color: #fff
+        }
+
+        .input-container {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        input {
+            font-size: 140px;
+            width: 45%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin: 5px 0;
+            background-color: black;
+            color: white;
+        }
+
+        .flashing {
+            animation: flash 0.4s infinite alternate;
+        }
+
+        @keyframes flash {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .VDV1::placeholder {
+            color: red;
+            text-align: left;
+        }
+
+        .VDV2::placeholder {
+            color: #4169E1;
+            text-align: left;
+        }
+
+        .akawr {
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+            width: 90px;
+            height: 150px;
+            font-size: 145px;
+            background-color: red;
+            color: white;
+        }
+
+        .akawl {
+            text-align: center;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+            width: 90px;
+            height: 150px;
+            font-size: 145px;
+            background-color: red;
+            color: white;
+        }
+
+        .aowr {
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+            width: 90px;
+            height: 150px;
+            font-size: 145px;
+            background-color: blue;
+            color: white;
+        }
+
+        .aowl {
+            text-align: center;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+            width: 90px;
+            height: 150px;
+            font-size: 145px;
+            background-color: blue;
+            color: white;
+        }
+
+        .drawl {
+            text-align: center;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+            width: 90px;
+            height: 150px;
+            font-size: 145px;
+            background-color: #828282;
+            color: white
+        }
+
+        .drawr {
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+            width: 90px;
+            height: 150px;
+            font-size: 145px;
+            background-color: #828282;
+            color: white
+        }
+
+.kumite-board,
+.kumite-board *,
+.kumite-board *::before,
+.kumite-board *::after {
+    box-sizing: border-box;
+}
+
+body.kumite-board {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8vh;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0.8vh 0.8vw;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.kumite-board .competitor-names {
+    display: grid;
+    flex: 0 0 9vh;
+    grid-template-columns: 1fr 1fr;
+    gap: 1vw;
+    min-height: 48px;
+}
+
+.kumite-board .competitor-names input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 1vw;
+    border: 2px solid #888;
+    border-radius: 4px;
+    font-size: clamp(2rem, 7vh, 4.5rem);
+}
+
+.kumite-board .scoreboard {
+    display: grid;
+    flex: 1;
+    grid-template-rows: minmax(0, 2fr) minmax(50px, 0.65fr) minmax(clamp(150px, 27vh, 280px), 1.5fr) minmax(48px, auto) auto;
+    row-gap: 0.5vh;
+    min-height: 0;
+}
+
+.kumite-board .score-display {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    min-height: 0;
+}
+
+.kumite-board .competitor-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2vw;
+    min-width: 0;
+    height: 100%;
+}
+
+.kumite-board .score-value {
+    font-size: clamp(5rem, 30vh, 18rem);
+    line-height: 1;
+}
+
+.kumite-board .ao-score .score-value {
+    color: #4169e1;
+}
+
+.kumite-board .aka-score .score-value {
+    color: red;
+}
+
+.kumite-board .Senshu {
+    position: static;
+    flex: 0 0 auto;
+    width: clamp(56px, 10vh, 96px);
+    height: clamp(56px, 10vh, 96px);
+    padding: 0;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    font-size: clamp(1.5rem, 4vh, 2.4rem);
+}
+
+.kumite-board .Senshu.clicked1,
+.kumite-board .chui.clicked1 {
+    background-color: red;
+}
+
+.kumite-board .Senshu.clicked2,
+.kumite-board .chui.clicked2 {
+    background-color: #4169e1;
+}
+
+.kumite-board .versus,
+.kumite-board .penalty-divider {
+    min-width: clamp(2rem, 4vw, 4rem);
+    color: #aaa;
+    font-size: clamp(1rem, 4vh, 2.5rem);
+    font-weight: 700;
+}
+
+.kumite-board .penalty-display {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.8vw;
+    min-width: 0;
+}
+
+.kumite-board .penalty-group {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5vw;
+    min-width: 0;
+}
+
+.kumite-board .chui {
+    width: 100%;
+    height: 70%;
+    align-self: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.2rem;
+    border: 1px solid #000;
+    border-radius: 1rem;
+    font-size: clamp(1.2rem, 4vh, 2.5rem);
+}
+
+.kumite-board .clock-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1vw;
+    min-width: 0;
+}
+
+.kumite-board .score-counts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35vw;
+    min-width: 0;
+}
+
+.kumite-board .count1,
+.kumite-board .count2 {
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    row-gap: 0.05rem;
+    overflow: hidden;
+    min-width: 0;
+    padding: 0.3rem 0.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.65rem;
+    text-align: center;
+}
+
+.kumite-board .count-value {
+    font-size: clamp(2rem, 5.2vh, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.kumite-board .count-label {
+    overflow: hidden;
+    max-width: 100%;
+    font-size: clamp(1rem, 2.4vh, 1.4rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kumite-board .count1 {
+    background: red;
+    color: #fff;
+}
+
+.kumite-board .count2 {
+    background: #4169e1;
+    color: #fff;
+}
+
+.kumite-board .countdown {
+    color: #fff;
+    font-size: clamp(4.5rem, 26vh, 15rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.kumite-board .round-history {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5vw;
+    min-width: 0;
+}
+
+.kumite-board .round-result {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 999px;
+    text-align: center;
+}
+
+.kumite-board .round-result > span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+.kumite-board .round-result > span + span {
+    border-left: 2px solid #000;
+}
+
+.kumite-board .round-result > span[class=""] {
+    color: #000;
+}
+
+.kumite-board .TSaoD,
+.kumite-board .TSakaD {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: clamp(1rem, 4vh, 2.3rem);
+}
+
+.kumite-board .TSaoD {
+    color: #4169e1;
+}
+
+.kumite-board .TSakaD {
+    color: red;
+}
+
+.kumite-board .akawr,
+.kumite-board .akawl,
+.kumite-board .aowr,
+.kumite-board .aowl,
+.kumite-board .drawl,
+.kumite-board .drawr {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    font-size: clamp(1rem, 4vh, 2.3rem);
+}
+
+.kumite-board .match-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 0.8vw;
+    min-height: 0;
+}
+
+.kumite-board .point-controls,
+.kumite-board .center-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+    gap: 0.5vw;
+    align-content: end;
+    row-gap: 2px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kumite-board .center-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kumite-board .point-controls button,
+.kumite-board .center-controls button {
+    width: 100%;
+    height: 50px;
+    align-self: center;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0.25rem;
+    border: 1px solid #777;
+    border-radius: 0.7rem;
+    font-size: clamp(0.75rem, 2.3vh, 1.5rem);
+    white-space: nowrap;
+}
+
+.kumite-board .point-controls .ao {
+    background: #4169e1;
+}
+
+.kumite-board .point-controls .aka {
+    background: red;
+}
+
+.kumite-board .license {
+    flex: 0 0 auto;
+    color: #aaa;
+    font-size: clamp(0.65rem, 1.5vh, 0.9rem);
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    body.kumite-board {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    .kumite-board .scoreboard {
+        flex: 1 0 auto;
+        grid-template-rows: minmax(180px, 28vh) minmax(55px, 10vh) minmax(clamp(100px, 24vw, 170px), auto) minmax(55px, auto) auto;
+    }
+
+    .kumite-board .score-value {
+        font-size: clamp(5rem, 26vh, 12rem);
+    }
+
+    .kumite-board .Senshu {
+        width: clamp(48px, 8vh, 72px);
+        height: clamp(48px, 8vh, 72px);
+        font-size: clamp(1.2rem, 3vh, 1.8rem);
+    }
+
+    .kumite-board .countdown {
+        font-size: clamp(4rem, 20vw, 8rem);
+    }
+
+    .kumite-board .count-value {
+        font-size: clamp(1.25rem, 3.8vh, 1.8rem);
+    }
+
+    .kumite-board .count-label {
+        font-size: clamp(0.6rem, 1.5vh, 0.75rem);
+    }
+
+    .kumite-board .match-controls {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    .kumite-board .center-controls {
+        order: -1;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(2, auto);
+        row-gap: 2px;
+    }
+
+    .kumite-board .point-controls {
+        grid-template-rows: repeat(2, auto);
+        row-gap: 2px;
+    }
+
+    .kumite-board .point-controls button,
+    .kumite-board .center-controls button {
+        height: 44px;
+    }
+}

@@ -1,0 +1,689 @@
+.Score1 {
+            width: 500px;
+            height: 250px;
+            font-size: 230px;
+            color: red;
+        }
+
+        .Score2 {
+            width: 500px;
+            height: 250px;
+            font-size: 230px;
+            color: blue;
+        }
+
+        .winner1 {
+            border-radius: 50px;
+            background-color: red;
+            width: 150px;
+            height: 90px;
+            font-size: 50px;
+            color: white;
+        }
+
+        .winner2 {
+            border-radius: 50px;
+            background-color: blue;
+            width: 150px;
+            height: 90px;
+            font-size: 50px;
+            color: white;
+        }
+
+        .chui {
+            border-radius: 50px;
+            background-color: black;
+            width: 230px;
+            height: 130xpx;
+            font-size: 95px;
+            color: white;
+        }
+
+        .Time {
+            border-radius: 50px;
+            cursor: pointer;
+            width: 170px;
+            height: 40px;
+            font-size: 23px;
+        }
+
+        .aka {
+            border-radius: 50px;
+            background-color: red;
+            width: 170px;
+            height: 40px;
+            font-size: 35px;
+            color: white;
+        }
+
+        .ao {
+            border-radius: 50px;
+            background-color: blue;
+            width: 170px;
+            height: 40px;
+            font-size: 35px;
+            color: white;
+        }
+
+        .Senshu {
+            border-color: white;
+            border-radius: 60px;
+            width: 120px;
+            height: 120px;
+            font-size: 100px;
+            color: black;
+            background-color: black;
+        }
+
+        .table-time {
+            background-color: black;
+            justify-content: left;
+            width: 100%;
+            height: 400px;
+            padding: 0px;
+        }
+
+        #countdown{
+            font-size: 320px; 
+            color: white;
+        }
+
+        input {
+            text-align: center;
+            background-color: black;
+            font-size: 120px;
+            color: white;
+        }
+
+        .clicked1 {
+            background-color: red;
+            border-color: black;
+            border: 10px;
+        }
+
+        .clicked2 {
+            background-color: blue;
+            border-color: black;
+            border: 10px;
+        }
+
+        .countpoint1 {
+            text-align: center;
+            border-radius: 50px;
+            background-color: red;
+            width: 150px;
+            height: 40px;
+            font-size: 30px;
+            color: white;
+        }
+
+        .countpoint2 {
+            text-align: center;
+            border-radius: 50px;
+            background-color: blue;
+            width: 150px;
+            height: 40px;
+            font-size: 30px;
+            color: white;
+        }
+
+        .count-group {
+            padding: 0;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .count-group > .countpoint1,
+        .count-group > .countpoint2 {
+            display: inline-block;
+            width: 31%;
+            min-width: 0;
+            height: auto;
+            padding: 0.2rem 0.1rem;
+            overflow: hidden;
+            font-size: clamp(0.75rem, 2vh, 1.2rem);
+            line-height: 1.2;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .TSaoD {
+            text-align: center;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+            width: 70px;
+            height: 90px;
+            font-size: 85px;
+            background-color: white;
+            color: blue;
+        }
+
+        .TSakaD {
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+            width: 70px;
+            height: 90px;
+            font-size: 85px;
+            background-color: white;
+            color: red;
+        }
+
+        .VDV1::placeholder {
+            color: red;
+            text-align: left;
+        }
+
+        .VDV2::placeholder {
+            color: blue;
+            text-align: left;
+        }
+
+        .flashing {
+            animation: flash 0.4s infinite alternate;
+        }
+
+        @keyframes flash {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .akawr {
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+            width: 70px;
+            height: 90px;
+            font-size: 85px;
+            background-color: red;
+            color: white;
+        }
+
+        .akawl {
+            text-align: center;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+            width: 70px;
+            height: 90px;
+            font-size: 85px;
+            background-color: red;
+            color: white;
+        }
+
+        .aowr {
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+            width: 70px;
+            height: 90px;
+            font-size: 85px;
+            background-color: blue;
+            color: white;
+        }
+
+        .aowl {
+            text-align: center;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+            width: 70px;
+            height: 90px;
+            font-size: 85px;
+            background-color: blue;
+            color: white;
+        }
+
+        .drawl {
+            text-align: center;
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+            width: 70px;
+            height: 90px;
+            font-size: 85px;
+            background-color: #828282;
+            color: white
+        }
+
+        .drawr {
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+            width: 70px;
+            height: 90px;
+            font-size: 85px;
+            background-color: #828282;
+            color: white
+        }
+
+.kumite-one-board,
+.kumite-one-board * {
+    box-sizing: border-box;
+}
+
+body.kumite-one-board {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.5vh;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0.8vh 0.8vw;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.kumite-one-board .one-round-board {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto minmax(3.5rem, 8vh) minmax(5.5rem, 14vh);
+    gap: 0.7vh;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kumite-one-board .competitors {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0.8vh;
+    min-height: 0;
+}
+
+.kumite-one-board .competitor-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 0.8vw;
+    row-gap: 0.5vh;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kumite-one-board .competitor-main {
+    display: contents;
+}
+
+.kumite-one-board .competitor-main input {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 1vw;
+    border: 1px solid #444;
+    border-radius: 0.4rem;
+    background: #000;
+    font-size: clamp(1.5rem, 5.5vh, 4rem);
+}
+
+.kumite-one-board .score-display {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: center;
+    gap: 0.4vw;
+    min-width: 0;
+}
+
+.kumite-one-board .aka-panel .competitor-main input,
+.kumite-one-board .aka-panel .penalty-label,
+.kumite-one-board .Score1 {
+    color: red;
+}
+
+.kumite-one-board .ao-panel .competitor-main input,
+.kumite-one-board .ao-panel .penalty-label,
+.kumite-one-board .Score2 {
+    color: blue;
+}
+
+.kumite-one-board .competitor-main input::placeholder {
+    opacity: 1;
+}
+
+.kumite-one-board .Score1,
+.kumite-one-board .Score2 {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    min-width: 2.2ch;
+    width: auto;
+    height: auto;
+    font-size: clamp(6rem, 30vh, 20rem);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.kumite-one-board .score-display .Senshu {
+    flex: 0 0 clamp(3rem, 8vh, 6rem);
+}
+
+.kumite-one-board .penalty-row {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.kumite-one-board .Senshu {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid #888;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    font-size: clamp(1.2rem, 4vh, 2.8rem);
+}
+
+.kumite-one-board .Senshu.clicked1,
+.kumite-one-board .chui.clicked1 {
+    background: red;
+}
+
+.kumite-one-board .Senshu.clicked2,
+.kumite-one-board .chui.clicked2 {
+    background: blue;
+}
+
+.kumite-one-board .penalty-row {
+    display: grid;
+    grid-template-columns: max-content repeat(5, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.4vw;
+    min-width: 0;
+}
+
+.kumite-one-board .penalty-label {
+    font-size: clamp(0.9rem, 2.8vh, 2rem);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kumite-one-board .chui {
+    width: 100%;
+    height: clamp(3rem, 10vh, 5rem);
+    min-width: 0;
+    padding: 0.1rem;
+    border: 1px solid #555;
+    border-radius: 999px;
+    background: #000;
+    color: #fff;
+    font-size: clamp(1.2rem, 4.8vh, 3rem);
+}
+
+.kumite-one-board #countdown {
+    color: #fff;
+    font-size: clamp(5rem, 30vh, 18rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.kumite-one-board .round-history {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5vw;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kumite-one-board .round-result {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+    min-width: 0;
+    border-radius: 999px;
+    text-align: center;
+}
+
+.kumite-one-board .round-result > span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    font-size: clamp(1rem, 4vh, 2.4rem);
+}
+
+.kumite-one-board .round-result > span + span {
+    border-left: 2px solid #000;
+}
+
+.kumite-one-board .round-result > span.TSaoD,
+.kumite-one-board .round-result > span.TSakaD,
+.kumite-one-board .round-result > span[class=""] {
+    color: #000;
+}
+
+.kumite-one-board .TSaoD,
+.kumite-one-board .TSakaD,
+.kumite-one-board .akawr,
+.kumite-one-board .akawl,
+.kumite-one-board .aowr,
+.kumite-one-board .aowl,
+.kumite-one-board .drawl,
+.kumite-one-board .drawr {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    font-size: clamp(1rem, 4vh, 2.4rem);
+}
+
+.kumite-one-board .match-controls {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0.35vh;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kumite-one-board .control-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 4fr) minmax(4rem, 0.6fr);
+    align-items: stretch;
+    gap: 0.5vw;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kumite-one-board .point-panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.5vh;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kumite-one-board .counter-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25vw;
+    min-width: 0;
+}
+
+.kumite-one-board .countpoint1,
+.kumite-one-board .countpoint2 {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    padding: 0.15rem 0.1rem;
+    overflow: hidden;
+    border-radius: 0.6rem;
+    font-size: clamp(0.65rem, 1.8vh, 1.1rem);
+    line-height: 1.2;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kumite-one-board .point-buttons,
+.kumite-one-board .match-actions {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.4vw;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kumite-one-board .point-buttons {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.kumite-one-board .match-actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kumite-one-board .blue-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kumite-one-board .point-buttons button,
+.kumite-one-board .match-actions button {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.1rem;
+    border-radius: 0.6rem;
+    font-size: clamp(0.7rem, 1.8vh, 1.2rem);
+}
+
+.kumite-one-board .match-actions .Time {
+    background: #f2f2f2;
+    color: #111;
+}
+
+.kumite-one-board .control-row > .winner1,
+.kumite-one-board .control-row > .winner2 {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.1rem;
+    border-radius: 0.6rem;
+    font-size: clamp(0.7rem, 1.8vh, 1.2rem);
+}
+
+.kumite-one-board .Time {
+    cursor: pointer;
+}
+
+.kumite-one-board .license {
+    color: #fff;
+    font-size: clamp(0.65rem, 1.4vh, 0.9rem);
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    body.kumite-one-board {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+        padding: 0.75rem;
+    }
+
+    .kumite-one-board .one-round-board {
+        grid-template-rows: auto auto auto auto;
+        gap: 1rem;
+    }
+
+    .kumite-one-board .competitors {
+        grid-template-rows: repeat(2, auto);
+        gap: 1rem;
+    }
+
+    .kumite-one-board .competitor-panel {
+        gap: 0.5rem;
+    }
+
+    .kumite-one-board .competitor-panel {
+        grid-template-columns: minmax(0, 1fr) max-content;
+        grid-template-rows: minmax(4.5rem, auto) auto;
+    }
+
+    .kumite-one-board .competitor-main input {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: clamp(1.4rem, 6vw, 2.8rem);
+    }
+
+    .kumite-one-board .Score1,
+    .kumite-one-board .Score2 {
+        font-size: clamp(5rem, 20vw, 9rem);
+    }
+
+    .kumite-one-board .score-display {
+        gap: 0.35rem;
+    }
+
+    .kumite-one-board .score-display .Senshu {
+        flex-basis: 3rem;
+    }
+
+    .kumite-one-board .penalty-row {
+        grid-column: 1;
+        grid-row: 2;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.35rem;
+    }
+
+    .kumite-one-board .penalty-label {
+        grid-column: 1 / -1;
+    }
+
+    .kumite-one-board .chui {
+        height: 3rem;
+        font-size: 1.3rem;
+    }
+
+    .kumite-one-board #countdown {
+        font-size: clamp(4.5rem, 26vw, 10rem);
+    }
+
+    .kumite-one-board .round-history {
+        gap: 0.25rem;
+    }
+
+    .kumite-one-board .round-result > span {
+        font-size: clamp(0.8rem, 4vw, 1.2rem);
+    }
+
+    .kumite-one-board .match-controls {
+        grid-template-rows: auto auto;
+        gap: 0.6rem;
+    }
+
+    .kumite-one-board .control-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .kumite-one-board .match-actions {
+        min-height: 2.25rem;
+    }
+
+    .kumite-one-board .blue-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kumite-one-board .point-buttons {
+        min-height: 2.25rem;
+    }
+
+    .kumite-one-board .control-row > .winner1,
+    .kumite-one-board .control-row > .winner2 {
+        min-height: 2.25rem;
+    }
+
+    .kumite-one-board .countpoint1,
+    .kumite-one-board .countpoint2 {
+        font-size: 0.8rem;
+    }
+}
