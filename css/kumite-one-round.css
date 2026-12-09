@@ -265,6 +265,10 @@
     box-sizing: border-box;
 }
 
+.kumite-one-board button {
+    cursor: pointer;
+}
+
 body.kumite-one-board {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
@@ -277,6 +281,10 @@ body.kumite-one-board {
     background: #000;
     color: #fff;
     font-family: Arial, sans-serif;
+}
+
+body.kumite-one-board.swal2-height-auto {
+    height: 100vh !important;
 }
 
 .kumite-one-board .one-round-board {
@@ -318,7 +326,8 @@ body.kumite-one-board {
     border: 1px solid #444;
     border-radius: 0.4rem;
     background: #000;
-    font-size: clamp(1.5rem, 5.5vh, 4rem);
+    text-align: left;
+    font-size: clamp(2.5rem, 8vh, 5rem);
 }
 
 .kumite-one-board .score-display {
@@ -330,15 +339,21 @@ body.kumite-one-board {
     min-width: 0;
 }
 
-.kumite-one-board .aka-panel .competitor-main input,
 .kumite-one-board .aka-panel .penalty-label,
 .kumite-one-board .Score1 {
     color: red;
 }
 
-.kumite-one-board .ao-panel .competitor-main input,
 .kumite-one-board .ao-panel .penalty-label,
 .kumite-one-board .Score2 {
+    color: blue;
+}
+
+.kumite-one-board .aka-panel .competitor-main input::placeholder {
+    color: red;
+}
+
+.kumite-one-board .ao-panel .competitor-main input::placeholder {
     color: blue;
 }
 
@@ -354,7 +369,7 @@ body.kumite-one-board {
     min-width: 2.2ch;
     width: auto;
     height: auto;
-    font-size: clamp(6rem, 30vh, 20rem);
+    font-size: clamp(5.5rem, 26vh, 18rem);
     line-height: 1;
     text-align: center;
     white-space: nowrap;
@@ -374,7 +389,7 @@ body.kumite-one-board {
     height: auto;
     aspect-ratio: 1;
     padding: 0;
-    border: 1px solid #888;
+    border: 0;
     border-radius: 50%;
     background: #000;
     color: #fff;
@@ -449,15 +464,30 @@ body.kumite-one-board {
     width: 100%;
     height: 100%;
     min-width: 0;
-    font-size: clamp(1rem, 4vh, 2.4rem);
+    padding-top: 0.4rem;
+    font-size: clamp(1.1rem, 4.4vh, 2.6rem);
+}
+
+.kumite-one-board .round-result > span:first-child {
+    border-radius: 999px 0 0 999px;
+}
+
+.kumite-one-board .round-result > span:last-child {
+    border-radius: 0 999px 999px 0;
 }
 
 .kumite-one-board .round-result > span + span {
     border-left: 2px solid #000;
 }
 
-.kumite-one-board .round-result > span.TSaoD,
-.kumite-one-board .round-result > span.TSakaD,
+.kumite-one-board .round-result > span.TSaoD {
+    color: #4169e1;
+}
+
+.kumite-one-board .round-result > span.TSakaD {
+    color: red;
+}
+
 .kumite-one-board .round-result > span[class=""] {
     color: #000;
 }
@@ -540,8 +570,12 @@ body.kumite-one-board {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.kumite-one-board .red-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .kumite-one-board .blue-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .kumite-one-board .point-buttons button,
@@ -558,6 +592,23 @@ body.kumite-one-board {
 .kumite-one-board .match-actions .Time {
     background: #f2f2f2;
     color: #111;
+}
+
+.kumite-one-board .match-actions .start-stop-action {
+    border-color: #15803d;
+    background: #166534;
+    color: #f0fdf4;
+}
+
+.kumite-one-board .match-actions .start-stop-action.is-running {
+    border-color: #b91c1c;
+    background: #991b1b;
+    color: #fff;
+}
+
+.kumite-one-board .match-actions .Time:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
 }
 
 .kumite-one-board .control-row > .winner1,
@@ -589,6 +640,10 @@ body.kumite-one-board {
         padding: 0.75rem;
     }
 
+    body.kumite-one-board.swal2-height-auto {
+        height: auto !important;
+    }
+
     .kumite-one-board .one-round-board {
         grid-template-rows: auto auto auto auto;
         gap: 1rem;
@@ -611,12 +666,12 @@ body.kumite-one-board {
     .kumite-one-board .competitor-main input {
         grid-column: 1;
         grid-row: 1;
-        font-size: clamp(1.4rem, 6vw, 2.8rem);
+        font-size: clamp(2rem, 8vw, 3.5rem);
     }
 
     .kumite-one-board .Score1,
     .kumite-one-board .Score2 {
-        font-size: clamp(5rem, 20vw, 9rem);
+        font-size: clamp(4.5rem, 18vw, 8rem);
     }
 
     .kumite-one-board .score-display {
@@ -652,7 +707,8 @@ body.kumite-one-board {
     }
 
     .kumite-one-board .round-result > span {
-        font-size: clamp(0.8rem, 4vw, 1.2rem);
+        padding-top: 0.2rem;
+        font-size: clamp(0.9rem, 4.2vw, 1.3rem);
     }
 
     .kumite-one-board .match-controls {
@@ -670,7 +726,7 @@ body.kumite-one-board {
     }
 
     .kumite-one-board .blue-actions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .kumite-one-board .point-buttons {

@@ -14,6 +14,8 @@
     <title>KARATE SCORE BOARD:KUMITE</title>
 
     <link rel="stylesheet" href="css/kumite-one-round.css">
+    <link rel="stylesheet" href="vendor/sweetalert2/sweetalert2.min.css">
+    <link rel="stylesheet" href="css/sweet-alerts.css">
 
 </head>
 
@@ -29,7 +31,7 @@
                     <span id="score1" class="Score1">0</span>
                 </div>
                 <div class="penalty-row">
-                    <span class="penalty-label">PENALTY</span>
+                    <span class="penalty-label">WARNING</span>
                     <button type="button" class="chui" id="C1_1" onclick="chui1(this)">C1</button>
                     <button type="button" class="chui" id="C2_1" onclick="chui1(this)">C2</button>
                     <button type="button" class="chui" id="C3_1" onclick="chui1(this)">C3</button>
@@ -47,7 +49,7 @@
                     <span id="score2" class="Score2">0</span>
                 </div>
                 <div class="penalty-row">
-                    <span class="penalty-label">PENALTY</span>
+                    <span class="penalty-label">WARNING</span>
                     <button type="button" class="chui" id="C1_2" onclick="chui2(this)">C1</button>
                     <button type="button" class="chui" id="C2_2" onclick="chui2(this)">C2</button>
                     <button type="button" class="chui" id="C3_2" onclick="chui2(this)">C3</button>
@@ -70,10 +72,11 @@
         <section class="match-controls" aria-label="Điều khiển trận đấu">
             <div class="control-row red-row">
                 <div class="match-actions red-actions">
-                    <button type="button" class="Time" onclick="startCountdown()">Start (F2)</button>
-                    <button type="button" class="Time" onclick="stopCountdown()">Pause (F3)</button>
-                    <button type="button" class="Time" onclick="resetCountdown()">Reset Time (F4)</button>
-                    <button type="button" class="Time" onclick="reloadPage()">Reset All (=)</button>
+                    <button type="button" class="Time start-stop-action" id="countdownToggleButton"
+                        data-start-label="Bắt đầu (F1)" data-pause-label="Tạm dừng (F2)"
+                        onclick="toggleCountdown()" aria-pressed="false">Bắt đầu (F1)</button>
+                    <button type="button" class="Time" onclick="resetCountdown()">Đặt lại thời gian (F3)</button>
+                    <button type="button" class="Time" onclick="reloadPage()">Đặt lại bảng điểm (=)</button>
                 </div>
                 <div class="point-panel aka-points">
                     <div class="counter-row">
@@ -95,8 +98,9 @@
 
             <div class="control-row blue-row">
                 <div class="match-actions blue-actions">
-                    <button type="button" class="Time" onclick="updateSeconds()">SET TIME</button>
-                    <button type="button" class="Time" onclick="win(0)">DRAW</button>
+                    <button type="button" class="Time" onclick="updateSeconds()">Cài đặt thời gian (F4)</button>
+                    <button type="button" class="Time" onclick="win(0)">Hòa</button>
+                    <button type="button" class="Time" id="undoMatchButton" onclick="undoWin()" disabled>Hoàn tác</button>
                 </div>
                 <div class="point-panel ao-points">
                     <div class="counter-row">
@@ -118,6 +122,8 @@
         </section>
     </main>
 
+    <script src="vendor/sweetalert2/sweetalert2.all.min.js"></script>
+    <script src="js/sweet-alerts.js"></script>
     <script src="js/kumite.js"></script>
 </body>
 

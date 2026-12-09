@@ -17,6 +17,7 @@
     var h2Clicked = false;
     var h1Button = null;
     var h2Button = null;
+    var winHistory = [];
 
     var countdownElement = document.getElementById('countdown');
     var initialTime = readInitialTime();
@@ -66,12 +67,35 @@
             countdownTimer = setInterval(updateTime, 100);
             isRunning = true;
         }
+        syncCountdownToggle();
+    }
+
+    function toggleCountdown() {
+        if (isRunning) {
+            stopCountdown();
+        } else {
+            startCountdown();
+        }
+    }
+
+    function syncCountdownToggle() {
+        var toggleButton = document.getElementById('countdownToggleButton');
+        if (!toggleButton) {
+            return;
+        }
+
+        toggleButton.textContent = isRunning ?
+            (toggleButton.getAttribute('data-pause-label') || 'Tạm dừng (2)') :
+            (toggleButton.getAttribute('data-start-label') || 'Bắt đầu (1)');
+        toggleButton.classList.toggle('is-running', isRunning);
+        toggleButton.setAttribute('aria-pressed', String(isRunning));
     }
 
     function stopCountdown() {
         changeColor('white');
         clearInterval(countdownTimer);
         isRunning = false;
+        syncCountdownToggle();
     }
 
     function resetCountdown() {
@@ -82,11 +106,9 @@
         removeElementClass('score2', 'flashing');
     }
 
-    function updateSeconds() {
-        var userInput = prompt('Nhập số giây mới:');
-        var newSeconds = parseInt(userInput, 10);
-
-        if (!isNaN(newSeconds) && newSeconds >= 0) {
+    async function updateSeconds() {
+        var newSeconds = await window.askForSeconds();
+        if (newSeconds !== null) {
             initialTime = newSeconds;
             tenths = newSeconds * 10;
             updateCountdown();
@@ -109,6 +131,7 @@
             clearInterval(countdownTimer);
             isRunning = false;
             changeColor('white');
+            syncCountdownToggle();
         }
 
         if (tenths / 10 === 15) {
@@ -293,7 +316,115 @@
         }
     }
 
+    function captureMatchState() {
+        var counterIds = [
+            'clickCount1_1', 'clickCount1_2', 'clickCount1_3',
+            'clickCount2_1', 'clickCount2_2', 'clickCount2_3'
+        ];
+
+        return {
+            score1: getScore(1),
+            score2: getScore(2),
+            yukoCounts: yukoCounts.slice(),
+            counters: counterIds.map(function (id) {
+                var element = document.getElementById(id);
+                return element ? { id: id, html: element.innerHTML } : null;
+            }).filter(Boolean),
+            TSaka: TSaka.slice(),
+            TSao: TSao.slice(),
+            winners: winners.slice(),
+            history: Array.prototype.slice.call(document.querySelectorAll('.round-result > span')).map(function (element) {
+                return { element: element, text: element.textContent, className: element.className };
+            }),
+            manualPenalties: manualPenalties.map(function (penalties) {
+                return penalties.slice();
+            }),
+            senshu1Clicked: senshu1Clicked,
+            senshu2Clicked: senshu2Clicked,
+            h1Clicked: h1Clicked,
+            h2Clicked: h2Clicked,
+            h1Button: h1Button,
+            h2Button: h2Button,
+            penaltyButtons: Array.prototype.slice.call(document.querySelectorAll('.chui, .Senshu')).map(function (button) {
+                return { element: button, className: button.className };
+            }),
+            scoreClasses: [1, 2].map(function (player) {
+                var element = document.getElementById('score' + player);
+                return element ? element.className : '';
+            }),
+            initialTime: initialTime,
+            tenths: tenths,
+            isRunning: isRunning,
+            countdownColor: countdownElement ? countdownElement.style.color : ''
+        };
+    }
+
+    function undoWin() {
+        if (winHistory.length === 0) {
+            return;
+        }
+
+        var snapshot = winHistory.pop();
+
+        setScore(1, snapshot.score1);
+        setScore(2, snapshot.score2);
+        yukoCounts = snapshot.yukoCounts.slice();
+
+        snapshot.counters.forEach(function (counter) {
+            var element = document.getElementById(counter.id);
+            if (element) {
+                element.innerHTML = counter.html;
+            }
+        });
+
+        TSaka = snapshot.TSaka.slice();
+        TSao = snapshot.TSao.slice();
+        winners = snapshot.winners.slice();
+        snapshot.history.forEach(function (result) {
+            result.element.textContent = result.text;
+            result.element.className = result.className;
+        });
+
+        manualPenalties = snapshot.manualPenalties.map(function (penalties) {
+            return penalties.slice();
+        });
+        senshu1Clicked = snapshot.senshu1Clicked;
+        senshu2Clicked = snapshot.senshu2Clicked;
+        h1Clicked = snapshot.h1Clicked;
+        h2Clicked = snapshot.h2Clicked;
+        h1Button = snapshot.h1Button;
+        h2Button = snapshot.h2Button;
+        snapshot.penaltyButtons.forEach(function (buttonState) {
+            buttonState.element.className = buttonState.className;
+        });
+
+        [1, 2].forEach(function (player, index) {
+            var element = document.getElementById('score' + player);
+            if (element) {
+                element.className = snapshot.scoreClasses[index];
+            }
+        });
+
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        isRunning = false;
+        initialTime = snapshot.initialTime;
+        tenths = snapshot.tenths;
+        updateCountdown();
+        changeColor(snapshot.countdownColor);
+        if (snapshot.isRunning) {
+            startCountdown();
+        }
+        syncCountdownToggle();
+
+        var undoButton = document.getElementById('undoMatchButton');
+        if (undoButton) {
+            undoButton.disabled = winHistory.length === 0;
+        }
+    }
+
     function win(player) {
+        winHistory.push(captureMatchState());
         var score1 = getScore(1);
         var score2 = getScore(2);
         if (player === 0 && score1 === score2) {
@@ -345,6 +476,11 @@
         h2Clicked = false;
         h1Button = null;
         h2Button = null;
+
+        var undoButton = document.getElementById('undoMatchButton');
+        if (undoButton) {
+            undoButton.disabled = false;
+        }
     }
 
     function chui1(button) {
@@ -400,8 +536,8 @@
         }
     }
 
-    function reloadPage() {
-        if (confirm('BAN chac chan muon reset BANG DIEM?')) {
+    async function reloadPage() {
+        if (await window.confirmScoreboardReset()) {
             location.reload();
         }
     }
@@ -439,21 +575,24 @@
     document.addEventListener('keydown', function (event) {
         if (event.key === 'F12') {
             event.preventDefault();
-        } else if (event.key === 'F2' || event.key === '1') {
+        } else if (event.key === 'F1' || event.key === '1') {
             event.preventDefault();
             startCountdown();
-        } else if (event.key === 'F3' || event.key === '2') {
+        } else if (event.key === 'F2' || event.key === '2') {
             event.preventDefault();
             stopCountdown();
-        } else if (event.key === 'F4' || event.key === '3') {
+        } else if (event.key === 'F3' || event.key === '3') {
             event.preventDefault();
             resetCountdown();
-        } else if (event.key === 'F5') {
+        } else if (event.key === 'F4') {
             event.preventDefault();
             updateSeconds();
+        } else if (event.key === 'F5') {
+            event.preventDefault();
         } else if (event.key === '=') {
             reloadPage();
-        } else if (event.key === '`') {
+        } else if (event.key === 'Escape') {
+            event.preventDefault();
             kumite();
         }
     });
@@ -465,12 +604,14 @@
     window.kumite = kumite;
     window.changeColor = changeColor;
     window.startCountdown = startCountdown;
+    window.toggleCountdown = toggleCountdown;
     window.stopCountdown = stopCountdown;
     window.resetCountdown = resetCountdown;
     window.updateSeconds = updateSeconds;
     window.addScore = addScore;
     window.subtractScore = subtractScore;
     window.win = win;
+    window.undoWin = undoWin;
     window.chui1 = chui1;
     window.chui2 = chui2;
     window.S1 = S1;

@@ -260,6 +260,14 @@ body.kumite-board {
     font-family: Arial, sans-serif;
 }
 
+body.kumite-board.swal2-height-auto {
+    height: 100vh !important;
+}
+
+.kumite-board button {
+    cursor: pointer;
+}
+
 .kumite-board .competitor-names {
     display: grid;
     flex: 0 0 9vh;
@@ -522,6 +530,7 @@ body.kumite-board {
 
 .kumite-board .center-controls {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
 }
 
 .kumite-board .point-controls button,
@@ -537,6 +546,44 @@ body.kumite-board {
     border-radius: 0.7rem;
     font-size: clamp(0.75rem, 2.3vh, 1.5rem);
     white-space: nowrap;
+}
+
+.kumite-board .center-controls .Time {
+    padding-right: 0.1rem;
+    padding-left: 0.1rem;
+    font-size: clamp(0.65rem, 0.9vw, 0.9rem);
+    line-height: 1.1;
+    white-space: normal;
+}
+
+.kumite-board .center-controls .Time:disabled {
+    cursor: not-allowed;
+    border-color: #596579;
+    background: #303949;
+    color: #cbd5e1;
+    opacity: 1;
+}
+
+.kumite-board .center-controls .undo-action:not(:disabled) {
+    border-color: #64748b;
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+.kumite-board .center-controls .undo-action:not(:disabled):hover {
+    background: #334155;
+}
+
+.kumite-board .center-controls .start-stop-action {
+    border-color: #15803d;
+    background: #166534;
+    color: #f0fdf4;
+}
+
+.kumite-board .center-controls .start-stop-action.is-running {
+    border-color: #b91c1c;
+    background: #991b1b;
+    color: #fff;
 }
 
 .kumite-board .point-controls .ao {
@@ -559,6 +606,10 @@ body.kumite-board {
         height: auto;
         min-height: 100vh;
         overflow: auto;
+    }
+
+    body.kumite-board.swal2-height-auto {
+        height: auto !important;
     }
 
     .kumite-board .scoreboard {

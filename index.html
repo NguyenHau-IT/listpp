@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090d18">
     <title>Karate Point Panel</title>
+    <link rel="stylesheet" href="vendor/sweetalert2/sweetalert2.min.css">
+    <link rel="stylesheet" href="css/sweet-alerts.css">
     <style>
         :root {
             color-scheme: dark;
@@ -358,8 +360,8 @@
                         <span class="mode-type">BẢNG NGANG</span>
                     </div>
                     <div>
-                        <h3 class="card-title">Kumite 1</h3>
-                        <p class="card-description">Bảng điểm ngang · thời gian 1 phút.</p>
+                        <h3 class="card-title">Kumite</h3>
+                        <p class="card-description">Bảng điểm ngang.</p>
                     </div>
                     <div class="card-bottom"><span>Mở bảng điểm</span><span class="arrow" aria-hidden="true">→</span></div>
                 </a>
@@ -371,7 +373,7 @@
                     </div>
                     <div>
                         <h3 class="card-title">Kumite</h3>
-                        <p class="card-description">Bảng điểm dọc · thời gian 1 phút 30.</p>
+                        <p class="card-description">Bảng điểm dọc.</p>
                     </div>
                     <div class="card-bottom"><span>Mở bảng điểm</span><span class="arrow" aria-hidden="true">→</span></div>
                 </a>
@@ -380,6 +382,8 @@
 
         <footer>licenses: Nguyễn Việt Hậu</footer>
     </main>
+    <script src="vendor/sweetalert2/sweetalert2.all.min.js"></script>
+    <script src="js/sweet-alerts.js"></script>
     <script>
         const pointerRoot = document.documentElement;
         const supportsPointerGlow = window.matchMedia('(pointer: fine)').matches;

@@ -37,7 +37,7 @@ document.addEventListener('keydown', function (event) {
         case '=':
             reloadPage();
             break;
-        case '`':
+        case 'Escape':
             kumite();
             break;
     }
@@ -108,20 +108,17 @@ function resetCountdown() {
     updateCountdown();
 }
 
-function updateSeconds() {
-    const userInput = prompt('Nhập số giây mới:');
-    const newSeconds = parseInt(userInput);
-
-    if (!isNaN(newSeconds) && newSeconds >= 0) {
+async function updateSeconds() {
+    const newSeconds = await window.askForSeconds();
+    if (newSeconds !== null) {
         initialSetTime = newSeconds;
         tenths = newSeconds * 10;
         updateCountdown();
     }
 }
 
-function reloadPage() {
-    const confirmation = confirm('BAN chac chan muon reset BANG DIEM?');
-    if (confirmation) {
+async function reloadPage() {
+    if (await window.confirmScoreboardReset()) {
         location.reload();
     }
 }

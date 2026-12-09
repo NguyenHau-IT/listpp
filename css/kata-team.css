@@ -48,13 +48,20 @@ datalist option {
 }
 
 button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     border-radius: 50px;
     margin: 5px;
     padding: 10px;
     cursor: pointer;
     height: 40px;
     width: 200px;
-    font-size: 20px;
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    line-height: 1.15;
+    vertical-align: middle;
+    white-space: nowrap;
 }
 
 .time {

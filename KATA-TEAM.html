@@ -13,6 +13,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KARATE SCORE BOARD: KATA TEAM</title>
     <link rel="stylesheet" href="css/kata-team.css">
+    <link rel="stylesheet" href="vendor/sweetalert2/sweetalert2.min.css">
+    <link rel="stylesheet" href="css/sweet-alerts.css">
 </head>
 
 <body>
@@ -260,16 +262,18 @@
         </tr>
         <tr>
             <th colspan="2">
-                <button type="button" onclick="startCountdown1()">Start 35s(F2)</button>
-                <button type="button" onclick="startCountdown();stopCountdown1();">Start 5m(F3)</button>
-                <button type="button" onclick="stopCountdown()">Pause (F4)</button>
-                <button type="button" onclick="resetCountdown();resetCountdown1();">ResetTime(F5)</button>
-                <button type="button" onclick="updateSeconds()">Set Time</button>
-                <button type="button" onclick="reloadPage()">Reset All (=)</button>
+                <button type="button" onclick="startCountdown1()">Bắt đầu 35 giây (F2)</button>
+                <button type="button" onclick="startCountdown();stopCountdown1();">Bắt đầu 5 phút (F3)</button>
+                <button type="button" onclick="stopCountdown()">Tạm dừng (F4)</button>
+                <button type="button" onclick="resetCountdown();resetCountdown1();">Đặt lại thời gian (F5)</button>
+                <button type="button" onclick="updateSeconds()">Cài đặt thời gian</button>
+                <button type="button" onclick="reloadPage()">Đặt lại bảng điểm (=)</button>
             </th>
         </tr>
     </table>
 
+    <script src="vendor/sweetalert2/sweetalert2.all.min.js"></script>
+    <script src="js/sweet-alerts.js"></script>
     <script src="js/kata.js"></script>
 </body>
 
